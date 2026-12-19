@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Kerala Health Getaway — Purposeful Motion & Reduced-Motion Support
+   ========================================================================== */
+
+/* Keep all sections visible by default so optional scripts never block content */
+.reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+.editorial-media-crop img,
+.destination-media img,
+.gallery-card img {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .editorial-media:hover .editorial-img,
+  .destination-feature:hover .destination-img,
+  .gallery-card:hover img,
+  .gallery-card:focus-visible img {
+    transform: none;
+  }
+
+  .hero-video {
+    display: none !important;
+  }
+}

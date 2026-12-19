@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Wellcare MedBridge — Responsive Architecture (320px to 2560px)
+   ========================================================================== */
+
+/* Tablet Portrait & Small Landscape (< 1024px) */
+@media (max-width: 1023.98px) {
+  .specialties-sidebar {
+    position: static;
+  }
+
+  .discipline-filters {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.35rem;
+  }
+
+  .filter-tab.is-active {
+    padding-left: 0;
+  }
+
+  .journey-timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.75rem;
+    padding-top: 0;
+  }
+
+  .journey-timeline::before {
+    display: none;
+  }
+
+  .journey-step {
+    padding-top: 0;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--brass);
+  }
+
+  .journey-marker {
+    top: 0.2rem;
+    left: -6px;
+  }
+
+  .recovery-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-card,
+  .gallery-card--featured,
+  .gallery-card:nth-child(2) {
+    grid-column: span 1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .gallery-card--featured {
+    grid-column: span 2;
+  }
+}
+
+/* Tablet & Mobile Header Adjustments (< 992px) */
+@media (max-width: 991.98px) {
+  :root {
+    --header-height: 74px;
+  }
+
+  .hero-section {
+    height: auto;
+    min-height: 540px;
+    max-height: none;
+    padding-top: calc(var(--header-height) + 4.5rem);
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-section .hero-container {
+    width: 100%;
+  }
+}
+
+/* Mobile Layout (< 768px) */
+@media (max-width: 767.98px) {
+  .destination-col-offset {
+    margin-top: 0.5rem;
+  }
+
+  .specialty-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding-block: 1.25rem;
+  }
+
+  .specialty-row:hover {
+    padding-inline: 0;
+  }
+
+  .specialty-action {
+    padding-inline: 0;
+    min-height: 36px;
+  }
+
+  .journey-timeline {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .recovery-ledger {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .recovery-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-card,
+  .gallery-card--featured,
+  .gallery-card:nth-child(2) {
+    grid-column: span 1;
+    aspect-ratio: 16 / 10;
+  }
+
+  /* Responsive Stacked Table for Mobile */
+  .estimate-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .estimate-table,
+  .estimate-table tbody,
+  .estimate-table tr,
+  .estimate-table th,
+  .estimate-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .estimate-table tr {
+    padding: 0.9rem 0;
+    border-bottom: 1.5px solid var(--rule-dark);
+  }
+
+  .estimate-table tbody th,
+  .estimate-table tbody td {
+    padding: 0.35rem 0;
+    border-bottom: 0;
+  }
+
+  .estimate-table tbody th {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--forest);
+    padding-bottom: 0.45rem;
+  }
+
+  .estimate-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .estimate-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+}
+
+/* Narrow Mobile (<= 460px, including 430px, 390px, 375px, 320px) */
+@media (max-width: 460px) {
+  .site-header .container-xl {
+    padding-inline: 0.75rem;
+  }
+
+  .header-nav {
+    gap: 0.35rem;
+  }
+
+  .menu-toggle {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0.4rem;
+    justify-content: center;
+  }
+
+  .menu-toggle-label {
+    display: none;
+  }
+
+  .hero-actions .btn-editorial {
+    width: 100%;
+  }
+
+  .lightbox-controls {
+    gap: 0.75rem;
+  }
+
+  .lightbox-controls .btn-editorial {
+    flex: 1 1 0;
+    padding-inline: 0.75rem;
+  }
+}
+
+/* Ultra-Wide Desktop (1920px – 2560px) */
+@media (min-width: 1600px) {
+  .container-xl {
+    max-width: 1360px;
+  }
+}
