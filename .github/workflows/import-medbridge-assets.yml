@@ -1,0 +1,35 @@
+name: Import MedBridge website assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-medbridge-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-assets:
+    if: github.repository == 'wellcarephysiotherapy/wellcare-medbridge' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify and unpack the uploaded package
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f medbridge-assets.zip ]; then
+            echo 'Asset package already imported.'
+            exit 0
+          fi
+          echo '1b1821130c2acb456f9a1281af0f8a220989bd642c69c6963822cd9cd792a75a  medbridge-assets.zip' | sha256sum -c -
+          unzip -q medbridge-assets.zip
+          test -f assets/icons/wellcare-medbridge.jpg
+          test -f assets/videos/kerala-landscapes-hero.mp4
+          test -f css/version-one.css
+          test -f js/main.js
+          test "$(find assets css js -type f | wc -l)" -eq 65
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets css js
+          git rm medbridge-assets.zip
+          git commit -m 'Import complete MedBridge Version 1 asset tree'
+          git push origin HEAD:main
