@@ -97,7 +97,19 @@
       }
     });
 
-    loadAndPlay();
+    function scheduleHeroVideo() {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(loadAndPlay, { timeout: 2500 });
+      } else {
+        window.setTimeout(loadAndPlay, 300);
+      }
+    }
+
+    if (document.readyState === "complete") {
+      scheduleHeroVideo();
+    } else {
+      window.addEventListener("load", scheduleHeroVideo, { once: true });
+    }
   }
 
   /* ------------------------------------------------------------------------
